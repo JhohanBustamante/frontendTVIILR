@@ -1,0 +1,206 @@
+<app-header></app-header>
+
+<main class="cm-page">
+  <div class="container">
+
+    <ul class="nav cm-pills mb-4" id="pills-tab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link cm-pill active" id="pills-home-tab"
+          data-bs-toggle="pill" data-bs-target="#pills-home"
+          type="button" role="tab" aria-controls="pills-home"
+          aria-selected="true">
+          <i class="bi bi-people-fill me-2"></i>Comunidades
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link cm-pill" id="pills-profile-tab"
+          data-bs-toggle="pill" data-bs-target="#pills-profile"
+          type="button" role="tab" aria-controls="pills-profile"
+          aria-selected="false">
+          <i class="bi bi-plus-circle-fill me-2"></i>Crear comunidad
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+
+      <!-- TAB: COMUNIDADES -->
+      <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+        aria-labelledby="pills-home-tab" tabindex="0">
+        <div class="row g-3">
+          <div *ngFor="let comunidad of comunidades"
+            class="mostrarCont col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3">
+            <div class="cm-card">
+              <img src="/imagenes/static/imgGymUno.jpg" class="cm-card-img" alt="...">
+              <div class="cm-card-body">
+                <h5 class="cm-card-title">{{comunidad.nombre}}</h5>
+                <p class="cm-card-desc">{{comunidad.descripcion}}</p>
+                <span class="cm-label">Temática</span>
+                <p class="cm-tematica">{{comunidad.tematica}}</p>
+                <div class="cm-card-footer">
+                  <a [routerLink]="['/servicios', comunidad.id]" class="cm-btn cm-btn--primary">
+                    <i class="bi bi-arrow-right-circle-fill me-1"></i>Ver más
+                  </a>
+                  <a type="button" class="cm-btn"
+                    data-bs-target="#modalActualizar"
+                    id="botonconfiguracion"
+                    data-bs-toggle="modal"
+                    *ngIf="rol.includes('ROLE_ADMIN')"
+                    (click)="abrirModal(comunidad)">
+                    <i class="bi bi-gear-fill"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: CREAR COMUNIDAD -->
+      <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+        aria-labelledby="pills-profile-tab" tabindex="0">
+        <div class="cm-form">
+          <h2 class="cm-form-title">Nueva comunidad</h2>
+          <div class="row g-3" id="contenedorCrear">
+
+            <div class="col-12 col-md-6">
+              <div class="cm-field">
+                <label for="nuevaPublicacionPersonal" class="cm-field-label">Nombre de la comunidad</label>
+                <input type="text" class="cm-input"
+                  [(ngModel)]="nuevaComunidad.nombre"
+                  name="nombreNueva"
+                  placeholder="Describe el contenido, por favor">
+              </div>
+              <div class="cm-field">
+                <label for="exampleFormControlTextarea1" class="cm-field-label">Descripción del contenido</label>
+                <textarea class="cm-input cm-textarea"
+                  [(ngModel)]="nuevaComunidad.descripcion"
+                  id="exampleFormControlTextarea1"
+                  rows="5" name="descripcionNueva"
+                  placeholder="Descripción de lo que desees comentarnos."></textarea>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="cm-field">
+                <label class="cm-field-label">Temática</label>
+                <select class="cm-input" name="tematicaNueva" [(ngModel)]="nuevaComunidad.tematica">
+                  <option value="">Seleccione</option>
+                  <option value="ACTIVIDAD_FÍSICA">Actividad física</option>
+                  <option value="COACH_DEPORTIVO">Coach deportivo</option>
+                  <option value="NUTRICIÓN">Nutrición</option>
+                </select>
+              </div>
+              <div class="cm-field">
+                <label class="cm-field-label">Tipo</label>
+                <select class="cm-input" name="comunidadNueva" [(ngModel)]="nuevaComunidad.tipo">
+                  <option value="">Seleccione</option>
+                  <option value="CHAT_GRUPAL">Chat Grupal</option>
+                  <option value="GRUPO">Grupo</option>
+                  <option value="COMUNIDAD">Comunidad</option>
+                  <option value="GRAN_COMUNIDAD">Gran Comunidad</option>
+                </select>
+              </div>
+              <div class="cm-field">
+                <label for="formFileMultiple" class="cm-field-label">Seleccionar archivos</label>
+                <input class="cm-input" type="file" id="formFileMultiple" multiple>
+              </div>
+              <button type="button" class="cm-btn cm-btn--primary" (click)="crearComunidad()">
+                <i class="bi bi-plus-circle-fill me-2"></i>Crear
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL ACTUALIZAR -->
+    <div class="modal fade" id="modalActualizar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content cm-modal">
+          <div class="modal-header cm-modal-header">
+            <h5 class="modal-title cm-modal-title">
+              <i class="bi bi-pencil-square me-2"></i>Actualizar comunidad
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body cm-modal-body">
+            <form>
+              <div class="cm-field">
+                <label id="nombreModal" class="cm-field-label">Nombre</label>
+                <input [(ngModel)]="comunidadEditar.nombre" name="nombre" class="cm-input" />
+              </div>
+              <div class="cm-field">
+                <label id="descripcionModal" class="cm-field-label">Descripción</label>
+                <input [(ngModel)]="comunidadEditar.descripcion" name="descripcion" class="cm-input" />
+              </div>
+              <div class="cm-field">
+                <label class="cm-field-label">Temática</label>
+                <select class="cm-input" [(ngModel)]="comunidadEditar.tematica" name="tematica">
+                  <option value="">Seleccione</option>
+                  <option value="ACTIVIDAD_FÍSICA">Actividad física</option>
+                  <option value="COACH_DEPORTIVO">Coach deportivo</option>
+                  <option value="NUTRICIÓN">Nutrición</option>
+                </select>
+              </div>
+              <div class="cm-field">
+                <label class="cm-field-label">Tipo</label>
+                <select class="cm-input" [(ngModel)]="comunidadEditar.tipo" name="tipo">
+                  <option value="">Seleccione</option>
+                  <option value="CHAT_GRUPAL">Chat Grupal</option>
+                  <option value="GRUPO">Grupo</option>
+                  <option value="COMUNIDAD">Comunidad</option>
+                  <option value="GRAN_COMUNIDAD">Gran Comunidad</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer cm-modal-footer">
+            <button class="cm-btn" data-bs-dismiss="modal">
+              <i class="bi bi-x-circle me-2"></i>Cancelar
+            </button>
+            <button class="cm-btn cm-btn--danger"
+              data-bs-target="#modalEliminar"
+              data-bs-toggle="modal">
+              <i class="bi bi-trash-fill me-2"></i>Eliminar comunidad
+            </button>
+            <button class="cm-btn cm-btn--primary" (click)="actualizarComunidad(comunidadEditar)">
+              <i class="bi bi-check-lg me-2"></i>Guardar cambios
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL ELIMINAR -->
+    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content cm-modal">
+          <div class="modal-header cm-modal-header">
+            <h5 class="modal-title cm-modal-title">
+              <i class="bi bi-exclamation-triangle-fill me-2" style="color:#e63946;"></i>
+              ¿Estás seguro de eliminar la comunidad?
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body cm-modal-body">
+            <p>Vas a eliminar <strong class="cm-modal-strong">{{comunidadseleccionada?.nombre}}</strong>, esta acción no tiene marcha atrás y no se podrán recuperar los datos.</p>
+          </div>
+          <div class="modal-footer cm-modal-footer">
+            <button class="cm-btn" data-bs-dismiss="modal">
+              <i class="bi bi-x-circle me-2"></i>Cancelar, desisto de mi acción
+            </button>
+            <button class="cm-btn cm-btn--danger" (click)="eliminarComunidad()" data-bs-dismiss="modal">
+              <i class="bi bi-trash-fill me-2"></i>Estoy seguro, eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<app-footer></app-footer>

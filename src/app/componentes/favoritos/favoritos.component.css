@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Página ── */
+.bl-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  background-image: radial-gradient(ellipse at top right, rgba(255, 90, 0, 0.2) 0%, transparent 55%);
+  font-family: 'DM Sans', sans-serif;
+  padding-bottom: 60px;
+}
+
+/* ── Buscador ── */
+.bl-search-group {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bl-search-input {
+  background: #161616 !important;
+  border: 1px solid #222 !important;
+  border-right: none !important;
+  border-radius: 8px 0 0 8px !important;
+  padding: 12px 16px !important;
+  color: #fff !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+.bl-search-input::placeholder { color: #333 !important; }
+
+.bl-search-input:focus {
+  border-color: #FF5A00 !important;
+  box-shadow: none !important;
+  background: #161616 !important;
+}
+
+.bl-search-btn {
+  background: #FF5A00 !important;
+  color: #0d0d0d !important;
+  border: none !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 12px 24px !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  letter-spacing: 0.5px !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+
+.bl-search-btn:hover { background: #e64e00 !important; }
+
+/* ── Títulos de sección ── */
+.bl-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.bl-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #222;
+}
+
+/* ── Cards ── */
+.bl-card {
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  height: 100%;
+}
+
+.bl-card:hover {
+  border-color: #FF5A00;
+  transform: translateY(-3px);
+}
+
+.bl-card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid #FF5A00;
+  background: #1a1a1a;
+}
+
+.bl-card-body {
+  padding: 16px;
+}
+
+.bl-card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.bl-card-text {
+  font-size: 12px;
+  color: #555;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+/* ── Botón ── */
+.bl-btn {
+  padding: 8px 18px;
+  border-radius: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  background: #FF5A00;
+  color: #0d0d0d;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.2s ease;
+}
+/* ── Centrar cards cuando no llenan la fila completa ── */
+#seccion-comunidades .row,
+#seccion-servicios .row,
+#top-servicios-comunidades .row {
+  justify-content: center;
+}
+
+.bl-btn:hover { background: #e64e00; color: #0d0d0d; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bl-section-title { font-size: 24px; }
+}

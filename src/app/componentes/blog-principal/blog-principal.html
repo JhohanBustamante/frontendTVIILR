@@ -1,0 +1,172 @@
+<app-header></app-header>
+
+<main class="ba-page">
+  <div class="container">
+
+    <!-- CREAR PUBLICACIÓN -->
+    <h2 class="ba-section-title">Nueva publicación</h2>
+    <div class="ba-card">
+      <div class="row">
+        <div class="mostrarCont col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <div class="mb-3">
+            <label for="nuevaPublicacionPersonal" class="ba-label">¿Algo nuevo?</label>
+            <input type="text" class="ba-input" id="nuevaPublicacionPersonal"
+              placeholder="Describe el contenido, por favor">
+          </div>
+          <div class="mb-3 oculto">
+            <label for="exampleFormControlTextarea1" class="ba-label">Descripción</label>
+            <textarea class="ba-input ba-textarea" id="exampleFormControlTextarea1" rows="5"
+              placeholder="Descripción de lo que desees comentarnos. Con todo gusto te escuchamos."></textarea>
+          </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <div class="mb-3">
+            <label for="formFileMultiple" class="ba-label">Seleccionar varios archivos</label>
+            <input class="ba-input" type="file" id="formFileMultiple" multiple>
+          </div>
+          <div class="mb-3">
+            <label for="formFileSm" class="ba-label">Seleccionar formato de archivo distinto</label>
+            <input class="ba-input" id="formFileSm" type="file">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICACIÓN 1 -->
+    <h2 class="ba-section-title">Publicación</h2>
+    <div class="ba-card">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <div id="carouselExample" class="carousel slide ba-carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item">
+                <img src="/imagenes/static/imgGymUno.jpg" class="ba-carousel-img" alt="...">
+              </div>
+              <div class="carousel-item">
+                <img src="/imagenes/static/imgGymDos.jpg" class="ba-carousel-img" alt="...">
+              </div>
+              <div class="carousel-item active">
+                <img src="/imagenes/static/imgGymTres.jpg" class="ba-carousel-img" alt="...">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button"
+              data-bs-target="#carouselExample" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button"
+              data-bs-target="#carouselExample" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Siguiente</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <form class="was-validated ba-comment-panel">
+            <div class="mb-3">
+              <label for="validationTextarea" class="ba-label">Comentar</label>
+              <textarea class="ba-input ba-textarea" id="validationTextarea"
+                placeholder="¡Hazle un comentario!"></textarea>
+              <div class="invalid-feedback">Por favor, ingresa un comentario.</div>
+            </div>
+            <div class="mb-3">
+              <label class="ba-label">Visibilidad</label>
+              <div class="ba-radio-group">
+                <label class="ba-radio-label">
+                  <input type="radio" class="ba-radio form-check-input"
+                    id="validationFormCheck2" name="radio-stacked" required checked>
+                  <span>Modo privado</span>
+                </label>
+                <label class="ba-radio-label">
+                  <input type="radio" class="ba-radio form-check-input"
+                    id="validationFormCheck3" name="radio-stacked" required>
+                  <span>Modo público</span>
+                  <div class="invalid-feedback">Selecciona una opción</div>
+                </label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="ba-label">Imagen</label>
+              <input type="file" class="ba-input" aria-label="file example">
+              <div class="invalid-feedback">Añade una imagen</div>
+            </div>
+            <div class="mb-3">
+              <button class="ba-btn" type="submit" disabled>
+                <i class="bi bi-send-fill me-2"></i>Enviar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICACIÓN 2 -->
+    <h2 class="ba-section-title">Publicación</h2>
+    <div class="ba-card">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <div id="carruselDos" class="carousel slide ba-carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item">
+                <img src="/imagenes/static/imgGymUno.jpg" class="ba-carousel-img" alt="...">
+              </div>
+              <div class="carousel-item active">
+                <img src="/imagenes/static/imgGymDos.jpg" class="ba-carousel-img" alt="...">
+              </div>
+              <div class="carousel-item">
+                <img src="/imagenes/static/imgGymTres.jpg" class="ba-carousel-img" alt="...">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button"
+              data-bs-target="#carruselDos" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button"
+              data-bs-target="#carruselDos" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Siguiente</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+          <form class="was-validated ba-comment-panel">
+            <div class="mb-3">
+              <label for="validationTextareaDos" class="ba-label">Comentar</label>
+              <textarea class="ba-input ba-textarea" id="validationTextareaDos"
+                placeholder="¡Hazle un comentario!"></textarea>
+              <div class="invalid-feedback">Por favor, ingresa un comentario.</div>
+            </div>
+            <div class="mb-3">
+              <label class="ba-label">Visibilidad</label>
+              <div class="ba-radio-group">
+                <label class="ba-radio-label">
+                  <input type="radio" class="ba-radio form-check-input"
+                    id="validationFormCheck4" name="radio-stacked-dos" required checked>
+                  <span>Modo privado</span>
+                </label>
+                <label class="ba-radio-label">
+                  <input type="radio" class="ba-radio form-check-input"
+                    id="validationFormCheck5" name="radio-stacked-dos" required>
+                  <span>Modo público</span>
+                  <div class="invalid-feedback">Selecciona una opción</div>
+                </label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="ba-label">Imagen</label>
+              <input type="file" class="ba-input" aria-label="file example">
+              <div class="invalid-feedback">Añade una imagen</div>
+            </div>
+            <div class="mb-3">
+              <button class="ba-btn" type="submit" disabled>
+                <i class="bi bi-send-fill me-2"></i>Enviar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>

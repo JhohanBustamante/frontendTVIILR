@@ -1,0 +1,51 @@
+<app-header></app-header>
+
+<main class="ad-page">
+  <div class="container">
+
+    <h2 class="ad-title">Administración de usuarios</h2>
+
+    <!-- BOTÓN REPORTE -->
+    <div id="reporte" class="mb-4">
+      <button type="button" class="ad-btn-reporte" (click)="reporte()">
+        <i class="bi bi-file-earmark-arrow-down-fill me-2"></i>Generar reporte
+      </button>
+    </div>
+
+    <!-- TABLA -->
+    <div class="ad-table-wrap">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Apodo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaComunidades">
+            <tr *ngFor="let item of usuarios">
+              <td>{{item.nombre}}</td>
+              <td>{{item.correo}}</td>
+              <td><span class="ad-badge">{{item.apodo}}</span></td>
+              <td>
+                <div class="ad-actions">
+                  <button class="ad-btn">
+                    <i class="bi bi-eye me-1"></i>Ver
+                  </button>
+                  <button class="ad-btn ad-btn--danger">
+                    <i class="bi bi-trash me-1"></i>Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<app-footer></app-footer>

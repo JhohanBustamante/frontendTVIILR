@@ -1,0 +1,78 @@
+<app-header></app-header>
+
+<main class="ep-page">
+  <div class="container">
+
+    <div class="ep-header">
+      <h2 class="ep-title">Editar perfil</h2>
+      <p class="ep-subtitle">Actualiza tu información personal</p>
+    </div>
+
+    <div class="ep-card">
+
+      <form>
+
+        <!-- FOTO DE PERFIL -->
+        <div class="ep-photo-wrap">
+          <img id="previewFoto" src="imagenes/static/Fotoperfil.jpg"
+            class="ep-photo" alt="Foto de perfil">
+          <label for="fotoPerfil" class="ep-photo-btn">
+            <i class="bi bi-camera-fill me-2"></i>Cambiar foto
+          </label>
+          <input class="d-none" type="file" id="fotoPerfil" accept="image/*">
+        </div>
+
+        <!-- APODO -->
+        <div class="ep-field">
+          <label for="nombre" class="ep-label">Apodo</label>
+          <input type="text" class="ep-input" id="nombre"
+            placeholder="Ingresa tu apodo">
+        </div>
+
+        <!-- STATS: edad, peso, altura, objetivos -->
+        <div class="ep-stats-row">
+          <div class="ep-field">
+            <label for="edad" class="ep-label">Edad</label>
+            <input type="number" class="ep-input" id="edad" placeholder="25">
+          </div>
+          <div class="ep-field">
+            <label for="peso" class="ep-label">Peso (kg)</label>
+            <input type="number" class="ep-input" id="peso" placeholder="70">
+          </div>
+          <div class="ep-field">
+            <label for="altura" class="ep-label">Altura (cm)</label>
+            <input type="number" class="ep-input" id="altura" placeholder="175">
+          </div>
+          <div class="ep-field">
+            <label for="objetivos" class="ep-label">Objetivos</label>
+            <select class="ep-input" id="objetivos">
+              <option selected disabled>Selecciona...</option>
+              <option>Perder peso</option>
+              <option>Ganar masa muscular</option>
+              <option>Mantenerme saludable</option>
+              <option>Rendimiento deportivo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- DESCRIPCIÓN -->
+        <div class="ep-field">
+          <label for="descripcion" class="ep-label">Descripción personal</label>
+          <textarea class="ep-input ep-textarea" id="descripcion" rows="4"
+            placeholder="Cuéntanos algo sobre ti"></textarea>
+        </div>
+
+        <!-- GUARDAR -->
+        <div class="ep-field">
+          <button class="ep-btn" type="submit">
+            <i class="bi bi-check-lg me-2"></i>Guardar cambios
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

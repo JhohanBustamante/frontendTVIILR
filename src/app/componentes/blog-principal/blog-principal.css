@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Página ── */
+.ba-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  background-image: radial-gradient(ellipse at top left, rgba(255, 90, 0, 0.15) 0%, transparent 55%);
+  font-family: 'DM Sans', sans-serif;
+  padding: 36px 0 60px;
+}
+
+/* ── Títulos de sección ── */
+.ba-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ba-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #222;
+}
+
+/* ── Card contenedor ── */
+.ba-card {
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+/* ── Labels ── */
+.ba-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #FF5A00;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* ── Inputs ── */
+.ba-input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+  margin-bottom: 0;
+  display: block;
+}
+
+.ba-input::placeholder { color: #333; }
+.ba-input:focus { border-color: #FF5A00; }
+
+.ba-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ── Carousel ── */
+.ba-carousel {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #222;
+}
+
+.ba-carousel-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid #FF5A00;
+  background: #1a1a1a;
+}
+
+/* ── Panel comentario ── */
+.ba-comment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+
+/* ── Radio buttons ── */
+.ba-radio-group {
+  display: flex;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.ba-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.ba-radio-label:hover { color: #FF5A00; }
+
+.ba-radio {
+  accent-color: #FF5A00;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ── Botón ── */
+.ba-btn {
+  padding: 10px 24px;
+  border-radius: 7px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: #FF5A00;
+  color: #0d0d0d;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ba-btn:hover { background: #e64e00; }
+.ba-btn:active { transform: scale(0.98); }
+
+.ba-btn:disabled {
+  background: #2a2a2a !important;
+  color: #444 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* ── Feedback validación Bootstrap ── */
+.invalid-feedback {
+  color: #e63946 !important;
+  font-size: 11px !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ba-card { padding: 16px; }
+
+  .ba-carousel-img { height: 180px; }
+
+  .ba-section-title { font-size: 22px; }
+
+  .ba-comment-panel { margin-top: 16px; }
+}

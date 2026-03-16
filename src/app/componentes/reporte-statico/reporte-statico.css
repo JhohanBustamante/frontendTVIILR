@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Página ── */
+.ad-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  background-image: radial-gradient(ellipse at top left, rgba(255, 90, 0, 0.15) 0%, transparent 55%);
+  font-family: 'DM Sans', sans-serif;
+  padding: 40px 0 60px;
+}
+
+/* ── Título ── */
+.ad-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ad-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #222;
+}
+
+/* ── Botón reporte ── */
+.ad-btn-reporte {
+  padding: 11px 28px;
+  border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: #FF5A00;
+  color: #0d0d0d;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ad-btn-reporte:hover { background: #e64e00; }
+.ad-btn-reporte:active { transform: scale(0.98); }
+
+/* ── Tabla contenedor ── */
+.ad-table-wrap {
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Tabla Bootstrap overrides ── */
+.ad-page .table {
+  margin: 0 !important;
+  border-collapse: collapse !important;
+}
+
+.ad-page .table thead tr {
+  background: #1a1a1a !important;
+  border-bottom: 2px solid #FF5A00 !important;
+}
+
+.ad-page .table thead th {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #FF5A00 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  padding: 14px 16px !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  background: #1a1a1a !important;
+  border: none !important;
+  vertical-align: middle !important;
+}
+
+.ad-page .table tbody tr {
+  border-bottom: 1px solid #1e1e1e !important;
+  transition: background 0.15s ease !important;
+  background: transparent !important;
+}
+
+.ad-page .table tbody tr:last-child {
+  border-bottom: none !important;
+}
+
+.ad-page .table-hover tbody tr:hover {
+  background: #1c1c1c !important;
+}
+
+.ad-page .table tbody td {
+  padding: 13px 16px !important;
+  font-size: 13px !important;
+  color: #888 !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.ad-page .table tbody td:first-child {
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+
+/* ── Badge apodo ── */
+.ad-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(255, 90, 0, 0.12);
+  color: #FF5A00;
+  border: 1px solid rgba(255, 90, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* ── Acciones ── */
+.ad-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ad-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #2a2a2a;
+  background: #1e1e1e;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.ad-btn:hover {
+  border-color: #FF5A00;
+  color: #FF5A00;
+  background: #1e1e1e;
+}
+
+.ad-btn--danger {
+  color: #e63946;
+  border-color: #3a1a1a;
+  background: #1a0a0a;
+}
+
+.ad-btn--danger:hover {
+  background: #e63946;
+  color: #fff;
+  border-color: #e63946;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ad-page { padding: 24px 0 40px; }
+  .ad-title { font-size: 24px; }
+  .ad-actions { flex-direction: column; gap: 4px; }
+  .ad-btn { width: 100%; justify-content: center; }
+}
